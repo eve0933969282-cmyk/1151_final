@@ -83,7 +83,9 @@ function showPage() {
   var registerBox = document.getElementById("registerBox");
   var memberBox = document.getElementById("memberBox");
 
-  if (current && users[current]) {
+  var loggedIn = Boolean(current && users[current]);
+  document.body.classList.toggle("auth-page", !loggedIn);
+  if (loggedIn) {
     if (loginBox) loginBox.classList.add("hidden");
     if (registerBox) registerBox.classList.add("hidden");
     if (memberBox) memberBox.classList.remove("hidden");

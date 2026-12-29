@@ -603,8 +603,6 @@ html.nocturne body:is(.catalog, .detail) #toast.error {
 }
 .nocturne .pd-add-cart-btn { flex: 1; }
 .nocturne .pd-add-cart-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.nocturne .pd-wishlist-btn { width: 44px; height: 44px; background: transparent; border: 1px solid var(--border); border-radius: var(--radius); color: var(--accent); cursor: pointer; }
-.nocturne .pd-wishlist-btn.active svg { fill: currentColor; }
 .nocturne .pd-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .nocturne .pd-tag { border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; font-size: 0.78rem; color: var(--text-muted); }
 

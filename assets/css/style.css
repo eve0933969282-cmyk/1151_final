@@ -836,6 +836,9 @@ html.nocturne:has(#product-search[open]) {
   min-height: calc(100vh - var(--nav-height));
   min-height: calc(100svh - var(--nav-height));
   padding: clamp(56px, 6vw, 96px) var(--gutter) clamp(72px, 8vw, 128px);
+  background-color: var(--ink);
+}
+.nocturne .member.auth-page .rose-content {
   background: var(--ink) url("../image/BG03.png") top center / 100% auto repeat-y;
 }
 .nocturne .member .rose-content {

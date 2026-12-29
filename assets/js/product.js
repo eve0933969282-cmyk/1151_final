@@ -37,7 +37,7 @@
     if (e.target.matches('.pd-thumb')) $('#pd-main-img').src = e.target.src;
   });
 
-  /*數量、購物車、追蹤*/
+  /*數量、購物車*/
   const qtyInput = $('#pd-qty');
   const setQty = (n) => (qtyInput.value = Math.min(99, Math.max(1, Math.floor(n) || 1)));
 
@@ -45,18 +45,6 @@
   $('#qty-plus').addEventListener('click', () => setQty(Number(qtyInput.value) + 1));
   qtyInput.addEventListener('change', () => setQty(Number(qtyInput.value)));
   $('#pd-add-cart').addEventListener('click', () => addToCart(product.id, Number(qtyInput.value)));
-
-  const isSaved = () => store.get('wishlist', []).includes(product.id);
-  const paintWish = () => $('#pd-wishlist').classList.toggle('active', isSaved());
-
-  $('#pd-wishlist').addEventListener('click', () => {
-    const list = store.get('wishlist', []);
-    const next = isSaved() ? list.filter((x) => x !== product.id) : [...list, product.id];
-    store.set('wishlist', next);
-    paintWish();
-    showToast(isSaved() ? '已加入收藏' : '已取消收藏');
-  });
-  paintWish();
 
   /*評價*/
   const reviewKey = 'reviews_' + product.id;
