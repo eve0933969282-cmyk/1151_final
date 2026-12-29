@@ -7,7 +7,6 @@ window.onload = function () {
 };
 
 // AI 輔助：localStorage 讀寫與 JSON 序列化／反序列化、登入狀態切換邏輯
-// localStorage 讀寫與 JSON 序列化／反序列化
 function getUsers() {
   var data = localStorage.getItem("users");
   if (data) {
