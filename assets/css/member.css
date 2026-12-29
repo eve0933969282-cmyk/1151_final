@@ -1,14 +1,15 @@
 .nocturne .hidden {
-  display: none;
+  display: none !important;
 }
+
 /*hover 轉場與響應式數值曾透過 AI 協助調整與除錯。*/
-/* 登入框 */
 .nocturne .login-box {
-  width: min(420px, 100%);
+  width: min(440px, 100%);
   margin: 0 auto;
-  padding: clamp(26px, 5vw, 44px) clamp(18px, 4vw, 36px);
+  padding: clamp(28px, 5vw, 44px) clamp(20px, 4vw, 36px);
   background-color: rgb(19 18 22 / 92%);
   border: 1px solid var(--line);
+  border-radius: 3px;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
   position: relative;
   text-align: center;
@@ -18,84 +19,189 @@
   margin-bottom: 32px;
 }
 .nocturne .login-box .section-title {
-  font-size: 1.7rem;
+  font-size: 1.75rem;
+  letter-spacing: 0.08em;
 }
 .nocturne .login-box .kicker {
-  font-size: .75rem;
+  font-size: 0.78rem;
 }
 
 .nocturne .rose-content input[type="text"],
 .nocturne .rose-content input[type="password"],
-.nocturne .rose-content input[type="email"] {
+.nocturne .rose-content input[type="email"],
+.nocturne .rose-content input[type="tel"] {
   width: 100%;
   padding: 12px 14px;
-  margin-bottom: 12px;
-  background-color: var(--ink);
+  background-color: #141317;
   color: var(--paper);
-  border: 1px solid var(--line);
+  border: 1px solid #544f55;
+  border-radius: 3px;
   font-size: 1rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   outline: none;
+  transition: border-color 0.2s;
+}
+
+.nocturne .rose-content input::placeholder {
+  color: #aaa4a7;
 }
 
 .nocturne .rose-content input[type="text"]:focus,
 .nocturne .rose-content input[type="password"]:focus,
-.nocturne .rose-content input[type="email"]:focus {
+.nocturne .rose-content input[type="email"]:focus,
+.nocturne .rose-content input[type="tel"]:focus {
   border-color: var(--rose);
 }
 
-.nocturne .remember {
-  display: block;
+.nocturne .form-group {
   text-align: left;
-  font-size: .875rem;
+  margin-bottom: 18px;
+}
+
+.nocturne .form-group label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--paper);
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.nocturne .form-group .req {
+  color: var(--rose);
+}
+
+.nocturne .helper-text {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.nocturne .password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nocturne .password-wrap input {
+  padding-right: 44px;
+}
+
+.nocturne .toggle-eye {
+  position: absolute;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+
+.nocturne .toggle-eye:hover {
+  color: var(--rose);
+}
+
+.nocturne .link-right {
+  text-align: right;
+  margin-top: 6px;
+}
+
+.nocturne .text-link {
+  font-size: 0.82rem;
+  color: #e5b8bf;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s;
+}
+
+.nocturne .text-link:hover {
+  color: var(--paper);
+}
+
+.nocturne .otp-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.nocturne .btn-otp {
+  flex: none;
+  min-height: 46px;
+  padding: 0 16px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.nocturne .remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  font-size: 0.875rem;
   color: var(--muted);
   margin: 8px 0 22px;
   letter-spacing: 0.05em;
-}
-
-.nocturne .btn-black {
-  width: 100%;
-  padding: 13px;
-  background-color: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--paper);
-  font-size: 0.9rem;
-  font-weight: 400;
-  letter-spacing: 0.2em;
   cursor: pointer;
-  margin-bottom: 22px;
-  transition: background 0.2s, color 0.2s;
 }
 
-.nocturne .btn-black:hover {
-  background-color: transparent;
-  color: var(--paper);
-}
-
-.nocturne .bottom-links {
+.nocturne .check-group {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 12px;
+  text-align: left;
+  margin: 18px 0 24px;
 }
 
-.nocturne .btn-outline {
-  flex: 1;
-  padding: 9px 6px;
-  background: transparent;
+.nocturne .check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.85rem;
   color: var(--muted);
-  border: 1px solid var(--line);
-  font-size: .875rem;
-  letter-spacing: 0.05em;
+  line-height: 1.5;
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
 }
 
-.nocturne .btn-outline:hover {
-  border-color: var(--paper);
-  color: var(--paper);
+.nocturne .remember input,
+.nocturne .check-item input[type="checkbox"] {
+  accent-color: var(--wine);
+  margin-top: 3px;
+  flex-shrink: 0;
 }
 
-/* 會員中心 */
+.nocturne .full-btn {
+  width: 100%;
+}
+
+.nocturne .btn-sm {
+  min-height: 40px;
+  padding: 6px 18px;
+  font-size: 0.88rem;
+}
+
+.nocturne .btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.nocturne .btn.primary:disabled:hover {
+  background: #ebe9ec;
+  box-shadow: none;
+}
+
+.nocturne .switch-auth {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 24px;
+}
+
+.nocturne .switch-auth p {
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+}
+
 .nocturne .member-box {
   width: min(820px, 100%);
   min-width: 0;
@@ -103,6 +209,7 @@
   padding: clamp(24px, 4vw, 36px);
   background-color: rgb(19 18 22 / 92%);
   border: 1px solid var(--line);
+  border-radius: 3px;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
 }
 
@@ -110,6 +217,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 20px;
   margin-bottom: 25px;
@@ -118,13 +226,9 @@
 .nocturne .top-row h1 {
   font-size: 1.25rem;
   font-weight: 400;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   color: var(--paper);
-}
-
-.nocturne .top-row .btn-outline {
-  flex: none;
-  padding: 8px 20px;
+  overflow-wrap: anywhere;
 }
 
 .nocturne .member-box h3 {
@@ -137,41 +241,45 @@
   border-left: 2px solid var(--wine);
 }
 
-/* 優惠券與評論卡片 */
+.nocturne .coupon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(244px, 100%), 1fr));
+  gap: 14px;
+}
+
 .nocturne .card {
   background-color: var(--ink);
   border: 1px solid var(--line);
+  border-radius: 3px;
   padding: 16px 18px;
   margin-bottom: 12px;
 }
 
 .nocturne .card p {
-  margin-bottom: 8px;
-  font-size: 0.9rem;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
   color: var(--paper);
+}
+
+.nocturne .card p:last-child {
+  margin-bottom: 0;
 }
 
 .nocturne .gray-text {
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 0.92rem;
   line-height: 1.6;
 }
 
-.nocturne .date-text {
-  color: var(--silver);
-  font-size: .875rem;
-  letter-spacing: 0.05em;
-}
-
-/* 購買記錄表格 */
 .nocturne .history-container {
   overflow-x: auto;
 }
 
 .nocturne .history-table {
   width: 100%;
+  min-width: 460px;
   border-collapse: collapse;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 .nocturne .history-table th,
@@ -185,12 +293,14 @@
   color: var(--muted);
   font-weight: 400;
   letter-spacing: 0.1em;
-  font-size: .875rem;
+  font-size: 0.875rem;
 }
 
-.nocturne .top-row h1 { overflow-wrap: anywhere; }
-.nocturne .remember input { accent-color: var(--wine); }
-.nocturne .history-table { min-width: 460px; }
-.nocturne .coupon-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(244px, 100%), 1fr)); gap: 14px; }
-.nocturne .bottom-links { flex-wrap: wrap; }
-.nocturne .bottom-links button { white-space: nowrap; }
+.nocturne .profile-form {
+  display: grid;
+  gap: 12px;
+}
+
+.nocturne .profile-form .btn {
+  justify-self: start;
+}
