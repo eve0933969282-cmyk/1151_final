@@ -494,6 +494,7 @@
 }
 .nocturne #subscribe button {
   width: 25%;
+  min-width: 6em;
   background: var(--wine);
   border-radius: 0 3px 3px 0;
   letter-spacing: .1em;
@@ -502,9 +503,21 @@
 .nocturne button:disabled, .nocturne input:disabled {
   cursor: default;
 }
-.nocturne #subscribe input:disabled {
-  opacity: 1;
-  -webkit-text-fill-color: var(--muted);
+.nocturne #subscribe-message:not(:empty) {
+  margin-top: 12px;
+  font-size: .9rem;
+  color: var(--paper);
+}
+.nocturne .contact .home-views {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: .875rem;
+}
+.nocturne #view-count {
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+  margin-inline: .35em;
 }
 
 @media (max-width: 1080px) {

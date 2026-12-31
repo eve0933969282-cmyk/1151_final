@@ -45,10 +45,12 @@ function setupProductSearch() {
       row.querySelector("img").src = product.img;
       row.querySelector(".hit-code").textContent = product.code;
       row.querySelector(".hit-name").textContent = product.name;
-      row.querySelector(".hit-material").textContent = material;
+      const detail = row.querySelector(".hit-material");
+      detail.textContent = material + "｜";
+      const stock = document.createElement("span");
+      stock.className = "hit-stock";
+      detail.appendChild(stock);
       row.querySelector(".hit-price").textContent = product.price;
-      row.querySelector(".hit-tag").textContent = tag;
-      if (tag === "售完") row.classList.add("sold-out");
 
       row.dataset.type = type;
       row.dataset.code = product.code.toLowerCase();
@@ -58,6 +60,18 @@ function setupProductSearch() {
         .map(clean).join(" ");
       list.appendChild(row);
     }
+  }
+
+  function updateStock() {
+    products.forEach((product, index) => {
+      const row = list.children[index];
+      const raw = String(product.stock ?? "").trim();
+      const amount = /^\d+$/.test(raw) ? Number(raw) : null;
+      const soldOut = amount === 0 || (amount === null && product.tag === "售完");
+      row.querySelector(".hit-stock").textContent = "庫存 " + (soldOut ? 0 : amount ?? "待確認");
+      row.querySelector(".hit-tag").textContent = soldOut ? "售完" : (product.tag === "售完" ? "" : product.tag || "");
+      row.classList.toggle("sold-out", soldOut);
+    });
   }
 
   // 用空格分開的詞必須同時符合。
@@ -92,6 +106,7 @@ function setupProductSearch() {
   document.getElementById("search-open").addEventListener("click", () => {
     closeMenu();
     if (!list.children.length) buildList();
+    updateStock();
     dialog.showModal();
     filterList();
     input.focus();

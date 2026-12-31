@@ -587,6 +587,28 @@ html.nocturne body:is(.catalog, .detail) #toast.error {
 .nocturne .pd-specs-table th, .nocturne .pd-specs-table td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
 .nocturne .pd-specs-table th { color: var(--text-muted); width: 30%; }
 
+.nocturne .pd-size {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.nocturne .pd-size label {
+  font-size: .95rem;
+  font-weight: bold;
+}
+.nocturne #pd-size {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--text);
+}
+.nocturne #pd-size:focus-visible {
+  border-color: var(--rose);
+}
 .nocturne .pd-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .nocturne .pd-qty-wrap { display: flex; border: 1px solid var(--border); border-radius: var(--radius); }
 .nocturne .pd-qty-btn, .nocturne .pd-qty-input { background: transparent; border: none; color: var(--text); width: 40px; height: 42px; text-align: center; }
