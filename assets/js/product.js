@@ -150,7 +150,7 @@
 
   /*庫存與同類商品*/
   const soldOut = product.tag === '售完';
-  $('#pd-stock').textContent = soldOut ? '已售完' : '庫存充足';
+  $('#pd-stock').textContent = soldOut ? '已售完' : `庫存數量：${product.stock} 件`;
   $('#pd-add-cart').disabled = soldOut;
 
   getAllProducts()

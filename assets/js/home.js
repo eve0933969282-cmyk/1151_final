@@ -84,20 +84,24 @@ subscribe.addEventListener("submit", event => {
   message.textContent = "目前為展示頁，尚未送出訂閱。";
 });
 
-function showHomeViews() {
+async function showHomeViews() {
   const counter = document.getElementById("view-count");
+  const scope = document.getElementById("view-scope");
+  if (!counter) return;
+
   const count = counter.dataset.count.trim();
   if (count !== "") {
-    counter.textContent = /^\d+$/.test(count) ? count : "—";
+    counter.textContent = /^\d+$/.test(count) ? Number(count).toLocaleString("zh-TW") : "—";
+    if (scope) scope.textContent = "";
     return;
   }
-  const key = "nocturne.homeViews";
+
+  //  呼叫 CounterAPI 套件自動 +1 並取得總瀏覽量
   try {
-    const previous = Number(localStorage.getItem(key));
-    const next = Number.isSafeInteger(previous) && previous >= 0 ? previous + 1 : 1;
-    localStorage.setItem(key, String(next));
-    counter.textContent = next.toLocaleString("zh-TW");
-    document.getElementById("view-scope").textContent = "（本機）";
+    const res = await fetch("https://counterapi.dev");
+    const data = await res.json();
+    counter.textContent = Number(data.count).toLocaleString("zh-TW");
+    if (scope) scope.textContent = ""; // 清空「（本機）」字樣
   } catch {
     counter.textContent = "—";
   }
