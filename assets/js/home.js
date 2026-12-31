@@ -72,3 +72,34 @@ function setupSlider() {
   prev.addEventListener("click", () => jump(current - 1));
   next.addEventListener("click", () => jump(current + 1));
 }
+
+const subscribe = document.getElementById("subscribe");
+const message = document.getElementById("subscribe-message");
+subscribe.addEventListener("input", () => {
+  message.textContent = "";
+});
+subscribe.addEventListener("submit", event => {
+  if (subscribe.getAttribute("action")?.trim()) return;
+  event.preventDefault();
+  message.textContent = "目前為展示頁，尚未送出訂閱。";
+});
+
+function showHomeViews() {
+  const counter = document.getElementById("view-count");
+  const count = counter.dataset.count.trim();
+  if (count !== "") {
+    counter.textContent = /^\d+$/.test(count) ? count : "—";
+    return;
+  }
+  const key = "nocturne.homeViews";
+  try {
+    const previous = Number(localStorage.getItem(key));
+    const next = Number.isSafeInteger(previous) && previous >= 0 ? previous + 1 : 1;
+    localStorage.setItem(key, String(next));
+    counter.textContent = next.toLocaleString("zh-TW");
+    document.getElementById("view-scope").textContent = "（本機）";
+  } catch {
+    counter.textContent = "—";
+  }
+}
+showHomeViews();

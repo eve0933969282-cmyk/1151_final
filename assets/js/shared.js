@@ -63,20 +63,34 @@ function saveCart(cart) {
   if (!isProductPage) document.dispatchEvent(new Event('cartchange'));
 }
 
-function addToCart(id, qty = 1) {
+function cartName(product, size) {
+  return escapeHTML(product.name) + (size ? '（' + escapeHTML(size) + '）' : '');
+}
+
+function cartSizeLine(product, size) {
+  const labels = { rings: '戒圍', necklaces: '鍊長' };
+  const label = labels[product.catId];
+  const fixedSize = /\d\s*(mm|cm)\b/i.test(product.spec || '') ? product.spec : '';
+  const value = size || fixedSize || (label ? '尚未選擇' : '');
+  if (!value) return '';
+  return `<span class="cart-item-size">${label || '尺寸'}：${escapeHTML(value)}</span>`;
+}
+
+function addToCart(id, qty = 1, size = '') {
   const product = findProduct(id);
   if (!product) return;
   const cart = getCart();
-  const item = cart.find((i) => i.id === product.id);
+  const item = cart.find((i) => i.id === product.id && (i.size || '') === size);
   if (item) item.qty += qty;
+  else if (size) cart.push({ id: product.id, qty, size });
   else cart.push({ id: product.id, qty });
   saveCart(cart);
   showToast('已加入購物車：' + product.name);
 }
 
-function changeQty(id, diff) {
+function changeQty(id, diff, size = '') {
   const cart = getCart()
-    .map((i) => (i.id === id ? { ...i, qty: isProductPage ? i.qty + diff : Math.min(99, i.qty + diff) } : i))
+    .map((i) => (i.id === id && (i.size || '') === size ? { ...i, qty: isProductPage ? i.qty + diff : Math.min(99, i.qty + diff) } : i))
     .filter((i) => i.qty > 0);
   saveCart(cart);
 }
@@ -96,19 +110,20 @@ function renderCart() {
   if (!body || (!isProductPage && !$('#cart-drawer').open)) return;
 
   body.innerHTML = items.length
-    ? items.map(({ id, qty, product }) => `
+    ? items.map(({ id, qty, product, size = '' }) => `
         <div class="cart-item">
           <img class="cart-item-img" src="${product.img}" alt="">
           <div class="cart-item-info">
-            <div class="cart-item-name">${product.name}</div>
+            <div class="cart-item-name">${escapeHTML(product.name)}</div>
+            ${cartSizeLine(product, size)}
             <div class="cart-item-price">${product.price}</div>
           </div>
           <div class="cart-qty">
-            <button class="qty-btn" data-id="${id}" data-diff="-1" aria-label="減少數量">－</button>
+            <button class="qty-btn" data-id="${id}" data-size="${escapeHTML(size)}" data-diff="-1" aria-label="減少數量">－</button>
             <span>${qty}</span>
-            <button class="qty-btn" data-id="${id}" data-diff="1" aria-label="增加數量">＋</button>
+            <button class="qty-btn" data-id="${id}" data-size="${escapeHTML(size)}" data-diff="1" aria-label="增加數量">＋</button>
           </div>
-          <button class="cart-remove" aria-label="移除商品" data-id="${id}" data-diff="${-qty}">✕</button>
+          <button class="cart-remove" aria-label="移除商品" data-id="${id}" data-size="${escapeHTML(size)}" data-diff="${-qty}">✕</button>
         </div>`).join('')
     : '<div class="cart-empty">購物車是空的</div>';
 
@@ -136,6 +151,7 @@ function initProductCart() {
   $('#cart-btn').addEventListener('click', (event) => {
     event.preventDefault();
     closeMenu();
+    renderCart();
     overlay.classList.add('visible');
   });
 
@@ -144,7 +160,7 @@ function initProductCart() {
       overlay.classList.remove('visible');
     }
     const btn = e.target.closest('[data-diff]');
-    if (btn) changeQty(Number(btn.dataset.id), Number(btn.dataset.diff));
+    if (btn) changeQty(Number(btn.dataset.id), Number(btn.dataset.diff), btn.dataset.size);
   });
 
   $('#checkout-btn').addEventListener('click', () => {
@@ -190,7 +206,7 @@ function initCart() {
       drawer.close();
     }
     const button = event.target.closest('[data-diff]');
-    if (button) changeQty(Number(button.dataset.id), Number(button.dataset.diff));
+    if (button) changeQty(Number(button.dataset.id), Number(button.dataset.diff), button.dataset.size);
   });
   function refreshCart() {
     renderCart();
