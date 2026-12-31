@@ -618,6 +618,7 @@ html.nocturne body:is(.catalog, .detail) #toast.error {
 .nocturne .pd-bar-track { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
 .nocturne .pd-bar-fill { height: 100%; background: var(--accent); }
 .nocturne .pd-review-item { border-bottom: 1px solid var(--border); padding: 16px 0; overflow-wrap: anywhere; }
+.nocturne .pd-review-date { font-size: 0.78rem; color: var(--text-muted); margin-left: 10px; }
 .nocturne .pd-write-review { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
 .nocturne .pick-star { font-size: 1.6rem; color: var(--line); cursor: pointer; }
 .nocturne .pick-star.active { color: var(--accent); }
@@ -631,6 +632,11 @@ html.nocturne body:is(.catalog, .detail) #toast.error {
 }
 .nocturne .pd-review-textarea { resize: vertical; }
 .nocturne .pd-review-submit { align-self: flex-start; }
+.nocturne .pd-review-date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-left: 10px;
+}
 
 @media (max-width: 768px) {
   .nocturne .pd-main { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 16px; }

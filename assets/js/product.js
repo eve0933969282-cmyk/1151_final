@@ -46,9 +46,17 @@
   qtyInput.addEventListener('change', () => setQty(Number(qtyInput.value)));
   $('#pd-add-cart').addEventListener('click', () => addToCart(product.id, Number(qtyInput.value)));
 
-  /*評價*/
+  //*評價*/
   const reviewKey = 'reviews_' + product.id;
   let picked = 0;
+
+  const todayStr = () => {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
 
   const starsHTML = (score) =>
     [1, 2, 3, 4, 5].map((i) => {
@@ -83,7 +91,10 @@
     $('#pd-review-list').innerHTML = count
       ? reviews.map((r) => `
           <div class="pd-review-item">
-            <strong>${escapeHTML(r.author)}</strong>
+            <div class="pd-review-header">
+              <strong>${escapeHTML(r.author)}</strong>
+              <span class="pd-review-date">${escapeHTML(r.date || '')}</span>
+            </div>
             <div class="pd-stars">${starsHTML(r.stars)}</div>
             <p>${escapeHTML(r.text)}</p>
           </div>`).join('')
@@ -108,7 +119,7 @@
       showToast('請選星等並填寫暱稱與心得', true);
       return;
     }
-    store.set(reviewKey, [{ author, text, stars: picked }, ...store.get(reviewKey, [])]);
+    store.set(reviewKey, [{ author, text, stars: picked, date: todayStr() }, ...store.get(reviewKey, [])]);
     $('#pd-review-author').value = '';
     $('#pd-review-text').value = '';
     picked = 0;
