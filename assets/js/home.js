@@ -88,22 +88,12 @@ async function showHomeViews() {
   const counter = document.getElementById("view-count");
   const scope = document.getElementById("view-scope");
   if (!counter) return;
+  if (scope) scope.textContent = "";  
 
   const count = counter.dataset.count.trim();
   if (count !== "") {
-    counter.textContent = /^\d+$/.test(count) ? Number(count).toLocaleString("zh-TW") : "—";
-    if (scope) scope.textContent = "";
+    counter.textContent = /^\d+$/.test(count) ? Number(count).toLocaleString("zh-TW") : "-";
     return;
   }
 
-  //  呼叫 CounterAPI 套件自動 +1 並取得總瀏覽量
-  try {
-    const res = await fetch("https://counterapi.dev");
-    const data = await res.json();
-    counter.textContent = Number(data.count).toLocaleString("zh-TW");
-    if (scope) scope.textContent = ""; // 清空「（本機）」字樣
-  } catch {
-    counter.textContent = "—";
-  }
-}
-showHomeViews();
+  showHomeViews();
