@@ -24,7 +24,12 @@
       total += subtotal;
       return `
         <tr>
-          <td><a class="cart-product" href="../products/product_d.html?id=${item.product.id}"><img src="${item.product.img}" alt="" width="56" height="70">${cartName(item.product, item.size)}</a></td>
+          <td>
+            <a class="cart-product" href="../products/product_d.html?id=${item.product.id}">
+              <img src="${item.product.img}" alt="" width="56" height="70">
+              <span>${escapeHTML(item.product.name)}${cartSizeLine(item.product, item.size)}</span>
+            </a>
+          </td>
           <td>${formatPrice(price)}</td>
           <td>
             <button type="button" class="qty-btn" aria-label="減少數量" data-action="dec" data-index="${cartIndex}">-</button>

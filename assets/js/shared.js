@@ -67,6 +67,15 @@ function cartName(product, size) {
   return escapeHTML(product.name) + (size ? '（' + escapeHTML(size) + '）' : '');
 }
 
+function cartSizeLine(product, size) {
+  const labels = { rings: '戒圍', necklaces: '鍊長' };
+  const label = labels[product.catId];
+  const fixedSize = /\d\s*(mm|cm)\b/i.test(product.spec || '') ? product.spec : '';
+  const value = size || fixedSize || (label ? '尚未選擇' : '');
+  if (!value) return '';
+  return `<span class="cart-item-size">${label || '尺寸'}：${escapeHTML(value)}</span>`;
+}
+
 function addToCart(id, qty = 1, size = '') {
   const product = findProduct(id);
   if (!product) return;
@@ -105,7 +114,8 @@ function renderCart() {
         <div class="cart-item">
           <img class="cart-item-img" src="${product.img}" alt="">
           <div class="cart-item-info">
-            <div class="cart-item-name">${cartName(product, size)}</div>
+            <div class="cart-item-name">${escapeHTML(product.name)}</div>
+            ${cartSizeLine(product, size)}
             <div class="cart-item-price">${product.price}</div>
           </div>
           <div class="cart-qty">
@@ -141,6 +151,7 @@ function initProductCart() {
   $('#cart-btn').addEventListener('click', (event) => {
     event.preventDefault();
     closeMenu();
+    renderCart();
     overlay.classList.add('visible');
   });
 
